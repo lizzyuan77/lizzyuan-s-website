@@ -126,20 +126,18 @@ window.Quarto = {
 
 
 <p><a href="../../index.html">← All blog posts</a></p>
-<p>A model can predict where violence has historically been more common. That does not mean it understands why violence occurs—or that it should determine where police go next.</p>
-<p>That distinction shapes this analysis. I use historical data for <strong>1,994 US communities</strong> to ask a narrow question: <strong>how accurately can socioeconomic, housing and community characteristics predict normalized violent crimes per capita?</strong> I compare a random forest and gradient boosting with a deliberately simple benchmark, tune both algorithms without looking at the test outcomes, and then examine what the better-performing model learned.</p>
-<p>The models find meaningful predictive structure. The random forest reduces test-set root mean squared error by <strong>38.2%</strong> relative to predicting the same average for every community. But the results also reveal two warnings. The models systematically struggle with some of the highest-crime communities, and several influential predictors describe family and housing conditions that should not be read as causes—or as labels for individual people.</p>
-<section id="historical-data-not-a-map-of-crime-today" class="level2">
-<h2 class="anchored" data-anchor-id="historical-data-not-a-map-of-crime-today">Historical data, not a map of crime today</h2>
-<p>The <a href="https://archive.ics.uci.edu/dataset/183/communities%2Band%2Bcrime">UCI Communities and Crime dataset</a> combines socioeconomic information from the <strong>1990 US Census</strong>, law-enforcement information from the <strong>1990 Law Enforcement Management and Administrative Statistics survey</strong>, and crime information from the <strong>1995 FBI Uniform Crime Reports</strong>.</p>
-<p>Its target, <code>ViolentCrimesPerPop</code>, combines murder, rape, robbery and assault relative to population. UCI normalized the outcome and most predictors to a 0–1 scale. A value of 0.50 is therefore not “half a crime” or 50 crimes per 100,000 residents. It locates a community within the transformed range of this particular dataset.</p>
+<p>A model can identify where violence was historically more common. That does not mean it understands why violence occurs—or that it should decide where police go next.</p>
+<p>Using data for <strong>1,994 US communities</strong>, I ask: <strong>how accurately can socioeconomic, housing and community characteristics predict normalized violent crimes per capita?</strong> I compare two machine-learning algorithms with a simple benchmark, tune them without looking at the test outcomes, and examine what the better model learned.</p>
+<section id="historical-data-not-present-day-crime" class="level2">
+<h2 class="anchored" data-anchor-id="historical-data-not-present-day-crime">Historical data, not present-day crime</h2>
+<p>The <a href="https://archive.ics.uci.edu/dataset/183/communities%2Band%2Bcrime">UCI Communities and Crime dataset</a> combines the <strong>1990 US Census</strong>, the <strong>1990 Law Enforcement Management and Administrative Statistics survey</strong>, and the <strong>1995 FBI Uniform Crime Reports</strong>. Its outcome combines murder, rape, robbery and assault relative to population. Because UCI normalized most variables to a 0–1 scale, the results describe relative positions in this dataset—not crimes per 100,000 residents.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/outcome_distribution.png" class="img-fluid figure-img" alt="Histogram of normalized violent crimes per capita across 1,994 US communities. The distribution is strongly right-skewed, with most communities below 0.25 and a long tail extending to 1."></p>
 <figcaption>Most communities are concentrated near the lower end of the normalized outcome, while a smaller group has much higher values.</figcaption>
 </figure>
 </div>
-<p>The data have important coverage limits. Communities had to appear in the linked Census and crime sources. UCI reports that communities with unreliable rape counts were excluded and that many omitted cases were in the Midwest. Many police-survey variables are also missing because the LEMAS survey emphasized departments with at least 100 officers and sampled only some smaller departments. I drop any predictor with more than 20% missing values, which removes most of those sparsely observed police measures.</p>
+<p>I exclude predictors with more than 20% missing data and retain <strong>91 predictors</strong>. Missing retained values are replaced with medians learned from the relevant training data only.</p>
 <div class="callout callout-style-default callout-important callout-titled" title="A deliberate exclusion—and its limit">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -150,25 +148,17 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The source data include direct racial-composition measures and race-specific income variables. I exclude all 15 of those variables from the primary models. This prevents the algorithms from using race explicitly, but it does <strong>not</strong> make the models race-neutral. Income, housing and geography can proxy for historic segregation and unequal opportunity. A fairness claim would require a separate audit and a clearly specified use case.</p>
+<p>I also exclude all 15 direct racial-composition and race-specific income variables. This prevents explicit use of race, but it does <strong>not</strong> make the models race-neutral: income, housing and geography can still act as proxies for historical inequality.</p>
 </div>
 </div>
-<p>After the race and missingness exclusions, the analysis retains <strong>91 predictors</strong>. Missing retained values are replaced with medians learned from the relevant training data only.</p>
 </section>
-<section id="keeping-the-test-set-out-of-model-development" class="level2">
-<h2 class="anchored" data-anchor-id="keeping-the-test-set-out-of-model-development">Keeping the test set out of model development</h2>
-<p>I split the 1,994 communities into <strong>1,596 training observations and 398 test observations</strong>. Because the crime measure is strongly right-skewed, I stratify the split by outcome quintile so both partitions cover the full range.</p>
-<p>The comparison has three competitors:</p>
-<ol type="1">
-<li><strong>Mean benchmark.</strong> Every test community receives the training-set average. Any useful model should beat this rule.</li>
-<li><strong>Random forest.</strong> Hundreds of regression trees are fit to bootstrap samples, with only a random subset of predictors available at each split. Averaging their predictions reduces the instability of one tree.</li>
-<li><strong>Gradient boosting.</strong> Shallow trees are added sequentially, with each new tree focusing on errors left by the existing ensemble.</li>
-</ol>
-<p>I tune the random forest’s candidate-predictor share and minimum terminal-node size using five-fold cross-validation inside the training set. The boosting search similarly compares tree depth and the number of trees. Median imputation is recalculated inside each training fold. Only after selecting those settings do I fit each model to all training observations and evaluate the untouched test set.</p>
-<p>This separation is more than a technical detail. Choosing settings that happen to perform well on the test set would turn the final evaluation into another round of training and make the reported error too optimistic.</p>
+<section id="a-fair-out-of-sample-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="a-fair-out-of-sample-comparison">A fair out-of-sample comparison</h2>
+<p>I split the sample into <strong>1,596 training observations and 398 test observations</strong>, stratified by outcome quintile. The comparison includes a training-mean benchmark, a random forest that averages many randomized trees, and gradient boosting that adds trees sequentially to correct earlier errors.</p>
+<p>Five-fold cross-validation within the training set selects important settings for both algorithms. Missing-value medians are recalculated inside each training fold. Only after tuning do I fit the final models on all training observations and evaluate them once on the untouched test set. This prevents test performance from influencing model development.</p>
 </section>
-<section id="a-close-contest-between-two-algorithms" class="level2">
-<h2 class="anchored" data-anchor-id="a-close-contest-between-two-algorithms">A close contest between two algorithms</h2>
+<section id="random-forest-wins-narrowly" class="level2">
+<h2 class="anchored" data-anchor-id="random-forest-wins-narrowly">Random forest wins narrowly</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -205,54 +195,45 @@ window.Quarto = {
 <figcaption>Both machine-learning models substantially beat the mean benchmark. The random forest has the lowest RMSE, although the difference from boosting is small.</figcaption>
 </figure>
 </div>
-<p>The random forest has the lowest RMSE at <strong>0.138</strong>, while gradient boosting is close at <strong>0.140</strong>. The forest explains about <strong>61.8%</strong> of the test-set variation relative to the test mean. Boosting has a slightly lower MAE—<strong>0.0938 rather than 0.0945</strong>—so the “winner” depends modestly on which mistakes matter most.</p>
-<p>I use RMSE as the primary measure because larger misses are especially important in this setting. On that criterion, I would choose the random forest. The advantage is small enough that I would not claim the forest is universally superior; a different sample or tuning grid could reverse their ordering.</p>
+<p>The random forest has the lowest RMSE at <strong>0.138</strong>, compared with <strong>0.140</strong> for boosting and <strong>0.224</strong> for the benchmark. It reduces RMSE by <strong>38.2%</strong> relative to the benchmark and explains <strong>61.8%</strong> of test-set variation. Boosting has a slightly lower MAE, but I choose random forest because RMSE penalizes the large misses that matter most here.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/test_predictions.png" class="img-fluid figure-img" alt="Two predicted-versus-actual scatterplots for gradient boosting and random forest. Points generally rise with the 45-degree reference line, but predictions are compressed toward the middle and often understate outcomes above 0.75."></p>
 <figcaption>Predictions track the overall gradient in the test data, but both algorithms compress the extremes and make several large errors among high-crime communities.</figcaption>
 </figure>
 </div>
-<p>The scatterplots expose what a single metric hides. Both algorithms tend to pull extreme predictions toward the center. Several communities with actual outcomes near 1 receive predictions closer to 0.4–0.7. A model used to allocate prevention resources could therefore understate precisely the communities with the highest recorded violence. Strong average performance does not guarantee acceptable performance where the stakes are greatest.</p>
+<p>The scatterplots reveal what one metric hides: both models compress predictions toward the middle and underpredict several of the highest-crime communities. Good average performance therefore does not guarantee good predictions where errors may matter most.</p>
 </section>
 <section id="what-does-the-random-forest-use" class="level2">
 <h2 class="anchored" data-anchor-id="what-does-the-random-forest-use">What does the random forest use?</h2>
-<p>Permutation importance measures how much the forest’s out-of-bag prediction accuracy deteriorates when one predictor is shuffled. Family structure and housing conditions appear prominently. The largest scores belong to the share of births to unmarried parents, the share of children living with two parents, the share of two-parent families and crowded housing.</p>
-<p>The UCI source uses the outdated field names <code>PctIlleg</code> and <code>NumIlleg</code> for births to unmarried parents. I retain those names only in the reproducible data and code; the charts use descriptive labels instead.</p>
+<p>Permutation importance measures how much prediction accuracy deteriorates when one predictor is shuffled. Family structure and housing conditions appear prominently, including the shares of births to unmarried parents, children living with two parents, two-parent families and crowded housing.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/feature_importance.png" class="img-fluid figure-img" alt="Horizontal bar chart of the 12 most important random-forest predictors. Family structure, crowded housing, investment income, vacant housing and poverty measures are among the leading variables."></p>
 <figcaption>The importance ranking is distributed across many correlated community characteristics rather than dominated by one variable.</figcaption>
 </figure>
 </div>
-<p>Importance does not show direction, and it certainly does not establish causality. A family-structure variable may summarize many unmeasured conditions, including neighborhood resources, economic insecurity, historic discrimination and residential sorting. Correlated predictors can also divide importance among themselves. The chart describes what helps this model predict within this dataset, not what would happen if a policy changed one variable.</p>
-<p>Partial dependence adds direction by varying one predictor across its observed middle range, leaving the other training observations in place, and averaging the resulting predictions. The forest associates a larger share of births to unmarried parents with a higher predicted violent-crime rate and a larger share of children in two-parent households with a lower predicted rate.</p>
+<p>Importance does not establish causality. These variables may summarize neighborhood resources, economic insecurity, discrimination and residential sorting. The chart shows what helps this model predict, not what a policy should change.</p>
+<p>Partial dependence adds direction. The forest associates a larger share of births to unmarried parents with higher predicted crime and a larger share of children in two-parent households with lower predicted crime.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/partial_dependence.png" class="img-fluid figure-img" alt="Two partial-dependence curves. Average predicted crime rises with the share of births to unmarried parents and falls with the share of children in two-parent households."></p>
 <figcaption>Partial-dependence curves show the forest’s average predictions as one feature varies. These are model summaries, not estimated policy effects.</figcaption>
 </figure>
 </div>
-<p>These curves are still associational. They can extrapolate to combinations of characteristics that are uncommon in the actual data, and correlated predictors make a “hold everything else fixed” interpretation artificial. Their value is explanatory: they reveal the direction and shape of patterns the forest uses.</p>
+<p>These curves remain associational and can be distorted by correlated predictors. They explain the model’s behavior, not the effect of changing a community characteristic.</p>
 </section>
-<section id="useful-prediction-is-not-a-license-for-predictive-policing" class="level2">
-<h2 class="anchored" data-anchor-id="useful-prediction-is-not-a-license-for-predictive-policing">Useful prediction is not a license for predictive policing</h2>
-<p>This project predicts a <strong>community-level historical rate</strong>, not whether a person will commit a crime. Applying its output to individuals would be an ecological error: group-level relationships do not determine individual behavior.</p>
-<p>Even at the community level, deploying the model to direct enforcement could create a feedback loop. Recorded crime depends partly on reporting and police activity. If higher predictions produce more enforcement, more observed incidents can then appear to validate the original prediction. Historical inequality can enter through variables that remain even after race is removed.</p>
-<p>A more defensible use would be research or planning that focuses on voluntary social support—while combining predictions with local knowledge, uncertainty estimates and explicit fairness review. This analysis does not perform the validation needed for deployment. It demonstrates a machine-learning workflow and identifies its limitations.</p>
-</section>
-<section id="the-model-choiceand-the-real-takeaway" class="level2">
-<h2 class="anchored" data-anchor-id="the-model-choiceand-the-real-takeaway">The model choice—and the real takeaway</h2>
-<p>I would select the random forest because it achieves the lowest test RMSE, clearly beats the benchmark and provides usable permutation importance. Gradient boosting is a credible alternative and has a slightly better MAE. The closeness of their results is itself informative: the main conclusion does not depend on one unusually successful algorithm.</p>
-<p>The strongest lesson is methodological. A complete prediction exercise requires more than fitting a flexible model. It requires a meaningful benchmark, tuning isolated from the final test data, careful missing-data treatment, interpretable diagnostics and an honest account of who could be harmed by errors.</p>
-<p>Historical community conditions contain real predictive information about recorded violent-crime rates. But the models’ large misses at the upper end, the age and coverage of the data, and the possibility of proxy discrimination are part of the result—not footnotes to it.</p>
+<section id="the-choiceand-the-limit" class="level2">
+<h2 class="anchored" data-anchor-id="the-choiceand-the-limit">The choice—and the limit</h2>
+<p>I would choose the random forest because it has the lowest test RMSE, clearly beats the benchmark and offers useful interpretation tools. Yet this is a <strong>community-level historical model</strong>, not a tool for predicting individual behavior or directing enforcement. Recorded crime partly reflects reporting and police activity, so deployment could reproduce feedback loops and historical inequality.</p>
+<p>The main lesson is methodological: useful prediction requires a meaningful benchmark, tuning separated from final testing, interpretable diagnostics and an honest account of errors. Historical community conditions contain predictive information, but the models’ large misses at the upper end, old data and proxy-discrimination risks are part of the result—not footnotes to it.</p>
 </section>
 <section id="data-code-and-replication" class="level2">
 <h2 class="anchored" data-anchor-id="data-code-and-replication">Data, code and replication</h2>
-<p>The repository contains the official UCI source files, the processed modeling data, the complete R analysis, both tuning tables, the race-variable exclusion list, test predictions and every figure shown here. Run <code>Rscript analysis.R</code> from the post folder to regenerate the results.</p>
+<p>The repository contains the source data, complete R analysis, generated results and figures. Run <code>Rscript analysis.R</code> from the post folder to reproduce the analysis.</p>
 <p><a href="data/source/communities-and-crime.zip">Download the UCI source archive</a> · <a href="data/processed/model_data.csv">Download the processed model data</a> · <a href="results/model_metrics.csv">Download the model metrics</a></p>
 <p><a href="https://github.com/lizzyuan77/lizzyuan-s-website/tree/main/blog/posts/post10">Code and replication instructions</a></p>
-<p>Source: Redmond and Baveja, <a href="https://archive.ics.uci.edu/dataset/183/communities%2Band%2Bcrime">Communities and Crime</a>, UCI Machine Learning Repository. The repository description and official <code>communities.names</code> file document the source years, variables, normalization and missing-data limitations.</p>
+<p>Source: Redmond and Baveja, <a href="https://archive.ics.uci.edu/dataset/183/communities%2Band%2Bcrime">Communities and Crime</a>, UCI Machine Learning Repository.</p>
 </section>
 
 </main>
