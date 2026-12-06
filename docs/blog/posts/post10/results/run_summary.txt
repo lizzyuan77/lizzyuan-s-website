@@ -1,0 +1,7 @@
+Observations: 1994
+Training observations: 1596
+Test observations: 398
+Predictors retained: 91
+Race variables excluded: 15
+High-missingness variables excluded: 16
+Winning model: Random forest

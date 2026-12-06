@@ -21,6 +21,9 @@ A personal website and a collection of economics and data-analysis articles for 
 - **Blog 9:** [How Boosting Learns to Predict Stock Returns](https://lizzyuan77.github.io/lizzyuan-s-website/blog/posts/post9/)
 - **Reproduce Blog 9:** [File guide and run order](blog/posts/post9/README.md). Start with `python code/run.py` from the post folder. Includes a cached price snapshot, model comparison, validation checks, and an interactive teaching example.
 
+- **Blog 10:** [Can Socioeconomic Conditions Predict Community Crime Rates?](https://lizzyuan77.github.io/lizzyuan-s-website/blog/posts/post10/)
+- **Reproduce Blog 10:** [File guide and run order](blog/posts/post10/README.md). The official UCI source files are included; run `Rscript analysis.R` from the post folder to rebuild the split, tuning results, test metrics, interpretation tables, and figures.
+
 ## Repository guide
 
 | Location | Contents |
@@ -28,7 +31,7 @@ A personal website and a collection of economics and data-analysis articles for 
 | `_quarto.yml` | Website navigation, theme and publication settings |
 | `index.qmd`, `bio.qmd`, `resume.qmd` | Editable website pages |
 | `blog/index.qmd` | Blog landing page and post listing |
-| `blog/posts/post1/` through `post9/` | Article source and each post's replication materials |
+| `blog/posts/post1/` through `post10/` | Article source and each post's replication materials |
 | `docs/` | Rendered website served by GitHub Pages |
 | `images/`, `files/`, `styles.css` | Shared website assets |
 

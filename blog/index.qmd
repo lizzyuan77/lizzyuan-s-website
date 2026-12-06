@@ -29,12 +29,18 @@ listing:
   <span>BLOG 7</span>
   <span>BLOG 8</span>
   <span>BLOG 9</span>
+  <span>BLOG 10</span>
   <span>STATISTICS</span>
   <span>ECONOMICS</span>
   <span>DATA STORIES</span>
 </div>
 <div class="blog-start blog-featured">
-  <span class="blog-start-label">BLOG 9 · LATEST</span>
+  <span class="blog-start-label">BLOG 10 · LATEST</span>
+  <a href="posts/post10/index.html">Can Socioeconomic Conditions Predict Community Crime Rates?</a>
+  <span class="blog-start-note">Random forests and gradient boosting predict historical violent-crime rates across 1,994 US communities. The comparison uses an untouched test set, excludes direct racial-composition measures, and treats prediction errors and proxy discrimination as central results rather than afterthoughts.</span>
+</div>
+<div class="blog-start" style="margin-top: 0.8rem">
+  <span class="blog-start-label">BLOG 9</span>
   <a href="posts/post9/index.html">How Boosting Learns to Predict Stock Returns</a>
   <span class="blog-start-note">Build a forecast one tree at a time, see when learning becomes overfitting, and compare revised stock predictions with simple benchmarks.</span>
 </div>
