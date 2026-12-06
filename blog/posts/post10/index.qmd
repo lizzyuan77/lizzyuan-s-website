@@ -134,6 +134,6 @@ The repository contains the official UCI source files, the processed modeling da
 
 [Download the UCI source archive](data/source/communities-and-crime.zip) · [Download the processed model data](data/processed/model_data.csv) · [Download the model metrics](results/model_metrics.csv)
 
-[Code and replication instructions](https://github.com/lizzyuan77/lizzyuan-s-website/tree/blog10-crime-ml/blog/posts/post10)
+[Code and replication instructions](https://github.com/lizzyuan77/lizzyuan-s-website/tree/main/blog/posts/post10)
 
 Source: Redmond and Baveja, [Communities and Crime](https://archive.ics.uci.edu/dataset/183/communities%2Band%2Bcrime), UCI Machine Learning Repository. The repository description and official `communities.names` file document the source years, variables, normalization and missing-data limitations.
