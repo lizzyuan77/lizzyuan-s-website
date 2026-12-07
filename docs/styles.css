@@ -159,9 +159,14 @@ a {
 
 
 /* Cozy comic-strip Christmas theme. Decoration only: article content, layout and charts are untouched. */
-:root { --paper: #fffdf6; --ink: #2b2b2b; --red: #c8342b; --green: #2f6b45; --gold: #e3a92b; --snow: #ffffff; }
+:root {
+ --paper: #fffdf6; --ink: #2b2b2b; --red: #c8342b; --green: #2f6b45; --gold: #e3a92b; --snow: #ffffff;
+ --font-comic: "Chalkboard SE", "Noteworthy", "Comic Sans MS", cursive;
+ --font-copy: "Avenir Next Rounded", "Trebuchet MS", "Segoe UI", sans-serif;
+}
 html { scroll-padding-top: 5rem; }
-body { background: #fffdf6; color: #2f2f2f; }
+body { background: #fffdf6; color: #2f2f2f; font-family: var(--font-copy); }
+h1, h2, h3, h4, h5, h6, .title, .subtitle, .navbar, .harvest-kicker { font-family: var(--font-comic); }
 
 /* Navbar: bold ink line + string of holiday lights */
 .navbar.navbar { background: #fffaf0 !important; border-bottom: 3px solid #2b2b2b; box-shadow: none; position: relative; overflow: visible; }
@@ -179,7 +184,7 @@ body { background: #fffdf6; color: #2f2f2f; }
 .navbar .navbar-brand, .navbar .nav-link, .navbar .navbar-toggler,
 .navbar #quarto-search .aa-SubmitIcon { color: #2b2b2b !important; }
 .navbar .nav-link:hover, .navbar .nav-link.active { color: #c8342b !important; }
-.navbar .navbar-brand { font-family: "Comic Neue", "Chalkboard SE", "Comic Sans MS", Georgia, serif; font-weight: 700; letter-spacing: .01em; }
+.navbar .navbar-brand { font-family: var(--font-comic); font-weight: 700; letter-spacing: .015em; }
 .navbar-brand::before { content: "🎄"; margin-right: .5rem; font-family: sans-serif; }
 .navbar-brand::after { content: "❄"; margin-left: .45rem; color: #3b6fb6; font-size: .85em; }
 .navbar .navbar-toggler { border: 2px solid #2b2b2b; border-radius: 10px 7px 12px 8px; }
@@ -217,7 +222,7 @@ body:has(.home-hero)::before, body:has(.blog-landing)::before {
 .home-hero .columns { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.4fr); gap: 2rem; align-items: start; }
 .home-hero .column { width: auto !important; min-width: 0; }
 .home-hero .profile-photo { width: 100%; max-width: none; border-radius: 24px 18px 26px 16px; border: 3px solid #2b2b2b; box-shadow: 5px 5px 0 #2f6b45; transform: rotate(-1.5deg); }
-.home-hero .home-intro h1 { color: #2b2b2b; font-family: "Comic Neue", "Chalkboard SE", Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 3.5vw, 2.65rem); letter-spacing: -.02em; }
+.home-hero .home-intro h1 { color: #2b2b2b; font-family: var(--font-comic); font-weight: 700; font-size: clamp(1.9rem, 3.5vw, 2.65rem); letter-spacing: -.015em; }
 .home-hero .home-intro h1::after { content: ""; display: block; width: 7.5rem; height: 6px; margin-top: .45rem; border-radius: 3px;
  background: repeating-linear-gradient(135deg, #c8342b 0 8px, #fff 8px 14px); border: 1.5px solid #2b2b2b; }
 .home-hero .home-intro h1 + p { color: #a12a22; font-size: 1.06rem; }
@@ -237,7 +242,7 @@ body:has(.profile-card) h1, body:has(.profile-card) h2 { color: #2b2b2b; }
 /* Blog index card */
 .blog-landing.blog-landing { position: relative; background: #2f6b45; border: 3px solid #2b2b2b; border-radius: 22px 15px 26px 16px; box-shadow: 7px 7px 0 #c8342b; color: #fffdf6; }
 .blog-landing.blog-landing::before { content: "❄  ✦  ❄"; position: absolute; top: .8rem; right: 1.3rem; color: #fff; opacity: .8; letter-spacing: .2em; pointer-events: none; }
-.blog-landing.blog-landing h2 { color: #fffdf6; font-family: inherit; }
+.blog-landing.blog-landing h2 { color: #fffdf6; font-family: var(--font-comic); }
 .blog-landing.blog-landing .blog-start a { color: #2b2b2b; }
 .blog-landing.blog-landing .blog-landing-kicker { color: #f3c55a; }
 .blog-landing.blog-landing .blog-start-label { color: #c8342b; }

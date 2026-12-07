@@ -7,7 +7,7 @@ title: ""
 
 :::: columns
 ::: {.column width="38%"}
-![](images/profile_thanksgiving_soft_smile.png){.profile-photo fig-alt="Doodle portrait of Liz holding a golden retriever"}
+![](images/profile_christmas_snoopy.jpg){.profile-photo fig-alt="Christmas doodle portrait of Liz holding Snoopy in a Santa hat"}
 :::
 
 ::: {.column width="62%"}
