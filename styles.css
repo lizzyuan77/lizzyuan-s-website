@@ -158,63 +158,115 @@ a {
 }
 
 
-/* Light Thanksgiving doodle theme. Article content and charts are untouched. */
-:root { --paper: #fffcf5; --ink: #4b3a30; --peach: #f9e6d6; --sage: #e8eddb; --line: #b89c78; }
+/* Cozy comic-strip Christmas theme. Decoration only: article content, layout and charts are untouched. */
+:root { --paper: #fffdf6; --ink: #2b2b2b; --red: #c8342b; --green: #2f6b45; --gold: #e3a92b; --snow: #ffffff; }
 html { scroll-padding-top: 5rem; }
-body { background: #fffcf5; color: #45382f; }
-.navbar.navbar { background: #fff4e2 !important; border-bottom: 2px dashed #c7ad88; box-shadow: none; }
-.navbar .navbar-brand, .navbar .nav-link, .navbar .navbar-toggler,
-.navbar #quarto-search .aa-SubmitIcon { color: #58412d !important; }
-.navbar .nav-link:hover, .navbar .nav-link.active { color: #8b4829 !important; }
-.navbar .navbar-brand { font-family: Georgia, serif; letter-spacing: .01em; }
-.navbar-brand::before { content: "🍁"; margin-right: .5rem; font-family: sans-serif; }
-.navbar .navbar-toggler { border: 1px solid #b89c78; border-radius: 10px 7px 12px 8px; }
-.navbar .navbar-toggler-icon { filter: brightness(0); opacity: .65; }
-.navbar a:focus-visible, .home-hero a:focus-visible { outline: 3px solid #9c6b3c; outline-offset: 5px; }
-.home-hero {
- position: relative; isolation: isolate; max-width: 960px; margin: 2rem auto 3rem; padding: 2.1rem;
- background: #fff5e6; color: #45382f; border: 2px solid #c2a17a;
- border-radius: 28px 19px 31px 17px; box-shadow: 5px 6px 0 #eddfc7;
+body { background: #fffdf6; color: #2f2f2f; }
+
+/* Navbar: bold ink line + string of holiday lights */
+.navbar.navbar { background: #fffaf0 !important; border-bottom: 3px solid #2b2b2b; box-shadow: none; position: relative; overflow: visible; }
+.navbar.navbar::after {
+ content: ""; position: absolute; left: 0; right: 0; bottom: -15px; height: 14px; pointer-events: none;
+ background:
+  radial-gradient(circle at 12px 8px, #c8342b 4px, transparent 5px),
+  radial-gradient(circle at 36px 8px, #2f6b45 4px, transparent 5px),
+  radial-gradient(circle at 60px 8px, #e3a92b 4px, transparent 5px),
+  radial-gradient(circle at 84px 8px, #3b6fb6 4px, transparent 5px);
+ background-size: 96px 14px; background-repeat: repeat-x;
+ animation: xmas-twinkle 2.4s ease-in-out infinite alternate;
 }
-.harvest-kicker { font-size: .68rem; font-weight: 700; letter-spacing: .12em; color: #825534; margin-bottom: 1.7rem; padding-right: 2.5rem; }
-.harvest-kicker span { margin: 0 .35rem; }
-.home-hero::after { content: "✧"; position: absolute; top: 1rem; right: 1.4rem; font-size: 2rem; color: #9c7044; transform: rotate(12deg); pointer-events: none; }
+@keyframes xmas-twinkle { from { opacity: .95; } to { opacity: .55; } }
+.navbar .navbar-brand, .navbar .nav-link, .navbar .navbar-toggler,
+.navbar #quarto-search .aa-SubmitIcon { color: #2b2b2b !important; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: #c8342b !important; }
+.navbar .navbar-brand { font-family: "Comic Neue", "Chalkboard SE", "Comic Sans MS", Georgia, serif; font-weight: 700; letter-spacing: .01em; }
+.navbar-brand::before { content: "🎄"; margin-right: .5rem; font-family: sans-serif; }
+.navbar-brand::after { content: "❄"; margin-left: .45rem; color: #3b6fb6; font-size: .85em; }
+.navbar .navbar-toggler { border: 2px solid #2b2b2b; border-radius: 10px 7px 12px 8px; }
+.navbar .navbar-toggler-icon { filter: brightness(0); opacity: .75; }
+.navbar a:focus-visible, .home-hero a:focus-visible { outline: 3px solid #c8342b; outline-offset: 5px; }
+
+/* Gentle snowfall — only on the home page and blog index, never over articles or charts */
+body:has(.home-hero)::before, body:has(.blog-landing)::before {
+ content: ""; position: fixed; inset: -200px 0 0 0; z-index: 2000; pointer-events: none;
+ background-image:
+  radial-gradient(3px 3px at 20px 30px, #b9cbe0 50%, transparent 52%),
+  radial-gradient(2px 2px at 90px 120px, #c9d7e8 50%, transparent 52%),
+  radial-gradient(4px 4px at 160px 60px, #b9cbe0 50%, transparent 52%),
+  radial-gradient(2px 2px at 230px 170px, #c9d7e8 50%, transparent 52%),
+  radial-gradient(3px 3px at 300px 90px, #b9cbe0 50%, transparent 52%);
+ background-size: 320px 200px;
+ opacity: .8;
+ animation: xmas-snow 18s linear infinite;
+}
+@keyframes xmas-snow { from { transform: translateY(0); } to { transform: translateY(200px); } }
+@media (prefers-reduced-motion: reduce) {
+ body::before, .navbar.navbar::after { animation: none !important; }
+}
+
+/* Home hero: comic-panel card with thick ink border */
+.home-hero {
+ position: relative; isolation: isolate; max-width: 960px; margin: 2.4rem auto 3rem; padding: 2.1rem;
+ background: #ffffff; color: #2f2f2f; border: 3px solid #2b2b2b;
+ border-radius: 22px 16px 26px 14px; box-shadow: 7px 7px 0 #c8342b;
+}
+.harvest-kicker { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; color: #fff; background: #2f6b45; border: 2px solid #2b2b2b; border-radius: 10px 6px 12px 7px; padding: .35rem .8rem; margin-bottom: 1.7rem; margin-right: 2.5rem; }
+.harvest-kicker span { margin: 0 .35rem; color: #e3a92b; }
+.home-hero::before { content: "⭐"; position: absolute; top: -1.15rem; left: 1.6rem; font-size: 1.7rem; transform: rotate(-12deg); pointer-events: none; }
+.home-hero::after { content: "🎁"; position: absolute; top: .9rem; right: 1.2rem; font-size: 1.8rem; transform: rotate(10deg); pointer-events: none; }
 .home-hero .columns { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.4fr); gap: 2rem; align-items: start; }
 .home-hero .column { width: auto !important; min-width: 0; }
-.home-hero .profile-photo { width: 100%; max-width: none; border-radius: 35px 24px 31px 21px; border: 2px solid #b89c78; box-shadow: 4px 5px 0 #e4e9d2; transform: rotate(-1.5deg); }
-.home-hero .home-intro h1 { color: #573e2e; font-family: Georgia, serif; font-size: clamp(1.9rem, 3.5vw, 2.65rem); letter-spacing: -.025em; }
-.home-hero .home-intro h1 + p { color: #815135; font-size: 1.06rem; }
-.home-hero .home-intro p { color: #534439; font-size: .96rem; line-height: 1.65; }
-.home-hero .home-intro h3 { color: #58623f; margin-top: 1.4rem; font-size: 1.1rem; }
-.home-hero .home-intro a { color: #85532d; }
-.home-hero .home-intro a:hover { color: #3e512e; }
+.home-hero .profile-photo { width: 100%; max-width: none; border-radius: 24px 18px 26px 16px; border: 3px solid #2b2b2b; box-shadow: 5px 5px 0 #2f6b45; transform: rotate(-1.5deg); }
+.home-hero .home-intro h1 { color: #2b2b2b; font-family: "Comic Neue", "Chalkboard SE", Georgia, serif; font-weight: 800; font-size: clamp(1.9rem, 3.5vw, 2.65rem); letter-spacing: -.02em; }
+.home-hero .home-intro h1::after { content: ""; display: block; width: 7.5rem; height: 6px; margin-top: .45rem; border-radius: 3px;
+ background: repeating-linear-gradient(135deg, #c8342b 0 8px, #fff 8px 14px); border: 1.5px solid #2b2b2b; }
+.home-hero .home-intro h1 + p { color: #a12a22; font-size: 1.06rem; }
+.home-hero .home-intro p { color: #333; font-size: .96rem; line-height: 1.65; }
+.home-hero .home-intro h3 { color: #2f6b45; margin-top: 1.4rem; font-size: 1.1rem; }
+.home-hero .home-intro a { color: #c8342b; }
+.home-hero .home-intro a:hover { color: #2f6b45; }
 .home-hero .penn-logo { background: transparent; padding: 0; border-radius: 0; width: 220px; margin-bottom: 1.1rem; filter: none; mix-blend-mode: multiply; }
-.profile-card, .fun-card { border: 1px solid #c8b397; border-radius: 16px 11px 18px 12px; background: #fff9ed; box-shadow: 3px 4px 0 #eae5d7; }
-.profile-card strong { color: #85532d; }
-.insight { border-left-color: #ba8a55; color: #5a543d; }
-body:has(.profile-card) h1, body:has(.profile-card) h2 { color: #65472f; }
-.blog-landing.blog-landing { background: #fff1df; border: 2px solid #c2a17a; border-radius: 24px 16px 28px 18px; box-shadow: 5px 6px 0 #eddfc7; color: #45382f; }
-.blog-landing.blog-landing h2 { color: #573e2e; font-family: inherit; }
-.blog-landing.blog-landing .blog-start a { color: #65432d; }
-.blog-landing.blog-landing .blog-landing-kicker,
-.blog-landing.blog-landing .blog-start-label { color: #825534; }
-.blog-landing.blog-landing .blog-landing-lead,
-.blog-landing.blog-landing .blog-start-note { color: #534439; }
-.blog-landing.blog-landing .blog-topic-row span { color: #4e5a36; border-color: #a7af8b; background: #edf0e2; border-radius: 12px 8px 13px 9px; white-space: nowrap; }
-.blog-landing.blog-landing .blog-start { display: block; background: #fffaf0; border: 1px solid #d6bda0; border-radius: 12px 9px 14px 10px; }
-.blog-landing.blog-landing .blog-start.blog-featured { background: #eaf0dd; border-color: #acb68b; }
-.blog-landing.blog-landing .blog-start a:hover { color: #8b4829; }
+
+/* Bio / resume cards */
+.profile-card, .fun-card { border: 2px solid #2b2b2b; border-radius: 16px 11px 18px 12px; background: #ffffff; box-shadow: 4px 4px 0 #f0c9c4; }
+.fun-card:nth-child(even) { box-shadow: 4px 4px 0 #cfe1d3; }
+.profile-card strong { color: #c8342b; }
+.insight { border-left-color: #c8342b; color: #2f4f3a; }
+body:has(.profile-card) h1, body:has(.profile-card) h2 { color: #2b2b2b; }
+
+/* Blog index card */
+.blog-landing.blog-landing { position: relative; background: #2f6b45; border: 3px solid #2b2b2b; border-radius: 22px 15px 26px 16px; box-shadow: 7px 7px 0 #c8342b; color: #fffdf6; }
+.blog-landing.blog-landing::before { content: "❄  ✦  ❄"; position: absolute; top: .8rem; right: 1.3rem; color: #fff; opacity: .8; letter-spacing: .2em; pointer-events: none; }
+.blog-landing.blog-landing h2 { color: #fffdf6; font-family: inherit; }
+.blog-landing.blog-landing .blog-start a { color: #2b2b2b; }
+.blog-landing.blog-landing .blog-landing-kicker { color: #f3c55a; }
+.blog-landing.blog-landing .blog-start-label { color: #c8342b; }
+.blog-landing.blog-landing .blog-landing-lead { color: #e9f2ea; }
+.blog-landing.blog-landing .blog-start-note { color: #3a3a3a; }
+.blog-landing.blog-landing .blog-topic-row span { color: #2b2b2b; border: 2px solid #2b2b2b; background: #fff6e0; border-radius: 12px 8px 13px 9px; white-space: nowrap; }
+.blog-landing.blog-landing .blog-start { display: block; background: #fffdf6; border: 2px solid #2b2b2b; border-radius: 12px 9px 14px 10px; box-shadow: 3px 3px 0 rgba(0,0,0,.25); }
+.blog-landing.blog-landing .blog-start.blog-featured { background: #fff1ef; border-color: #2b2b2b; }
+.blog-landing.blog-landing .blog-start a:hover { color: #c8342b; }
 .blog-landing .blog-topic-row > p { display: flex; flex-wrap: wrap; gap: .55rem; margin: 0; }
 .blog-landing .blog-start > p { margin: 0; }
 .blog-landing .blog-start-label, .blog-landing .blog-start a, .blog-landing .blog-start-note { display: block; }
 .blog-landing .blog-start a { margin: .4rem 0; }
-.nav-footer { border-top: 2px dashed #c7ad88; background: #f6f0df; color: #58412d; }
+
+/* Footer: candy-cane stripe on top */
+.nav-footer { border-top: 0; background: #fbf4e6; color: #2b2b2b; position: relative; }
+.nav-footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+ background: repeating-linear-gradient(135deg, #c8342b 0 10px, #ffffff 10px 18px, #2f6b45 18px 28px, #ffffff 28px 36px); }
 .nav-footer img { mix-blend-mode: multiply; }
+
 @media (max-width: 600px) {
- .home-hero { margin: 1rem .2rem 2rem; padding: 1.3rem; border-radius: 22px 15px 26px 16px; }
+ .home-hero { margin: 1.4rem .2rem 2rem; padding: 1.3rem; border-radius: 22px 15px 26px 16px; box-shadow: 5px 5px 0 #c8342b; }
  .home-hero .columns { grid-template-columns: 1fr; gap: 1.7rem; }
  .home-hero .profile-photo { max-width: 320px; margin: 0 auto; }
- .harvest-kicker { line-height: 1.8; font-size: .62rem; letter-spacing: .09em; }
+ .harvest-kicker { line-height: 1.8; font-size: .62rem; letter-spacing: .09em; margin-right: 2.2rem; }
  .home-hero .home-intro h1 { font-size: 2.1rem; }
 }
-@media print { .home-hero { background: white; color: black; box-shadow: none; } .home-hero::after, .navbar-brand::before { display: none; } }
+@media print {
+ .home-hero { background: white; color: black; box-shadow: none; }
+ .home-hero::before, .home-hero::after, .navbar-brand::before, .navbar-brand::after,
+ .navbar.navbar::after, body::before, .nav-footer::before, .blog-landing.blog-landing::before { display: none; }
+}

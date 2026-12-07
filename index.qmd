@@ -3,7 +3,7 @@ title: ""
 ---
 
 ::::: {.home-hero}
-<div class="harvest-kicker">THANKSGIVING SEASON <span aria-hidden="true">✦</span> CURIOSITY &amp; GRATITUDE</div>
+<div class="harvest-kicker">MERRY CHRISTMAS <span aria-hidden="true">✦</span> CURIOSITY &amp; COZY DATA</div>
 
 :::: columns
 ::: {.column width="38%"}
