@@ -1,0 +1,7 @@
+Sample: 1986-01-01 to 2007-12-01
+Monthly observations: 264
+VAR lags: 6
+Retained MCMC draws: 5000
+Stable posterior draw share: 0.912
+Largest monitored R-hat: 1.000
+Smallest monitored ESS: 1673

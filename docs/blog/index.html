@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -41,14 +41,15 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9d96f532d65220ca877c0304385df42f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2204aace14fee31056958f356ac18f57.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,12 +99,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -140,19 +135,18 @@ window.Quarto = {
 <link rel="stylesheet" href="blog-index.css">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Jiaqi Yuan</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -177,6 +171,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -186,7 +181,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -223,10 +218,13 @@ Ideas, evidence, and the questions between them.
 A growing collection of clear, curious essays about statistics, economics, and the small details that make data worth looking at twice.
 </p>
 <div class="blog-topic-row" aria-label="Blog topics">
-<p><span>BLOG 1</span> <span>BLOG 2</span> <span>BLOG 3</span> <span>BLOG 4</span> <span>BLOG 5</span> <span>BLOG 6</span> <span>BLOG 7</span> <span>BLOG 8</span> <span>BLOG 9</span> <span>BLOG 10</span> <span>STATISTICS</span> <span>ECONOMICS</span> <span>DATA STORIES</span></p>
+<p><span>BLOG 1</span> <span>BLOG 2</span> <span>BLOG 3</span> <span>BLOG 4</span> <span>BLOG 5</span> <span>BLOG 6</span> <span>BLOG 7</span> <span>BLOG 8</span> <span>BLOG 9</span> <span>BLOG 10</span> <span>BLOG 11</span> <span>STATISTICS</span> <span>ECONOMICS</span> <span>DATA STORIES</span></p>
 </div>
 <div class="blog-start blog-featured">
-<p><span class="blog-start-label">BLOG 10 · LATEST</span> <a href="posts/post10/index.html">Can Socioeconomic Conditions Predict Community Crime Rates?</a> <span class="blog-start-note">Random forests and gradient boosting predict historical violent-crime rates across 1,994 US communities. The comparison uses an untouched test set, excludes direct racial-composition measures, and treats prediction errors and proxy discrimination as central results rather than afterthoughts.</span></p>
+<p><span class="blog-start-label">BLOG 11 · LATEST</span> <a href="posts/post11/index.html">When the Fed Tightens, What Happens Next?</a> <span class="blog-start-note">A Bayesian structural VAR uses four MCMC chains to trace an unexpected interest-rate increase through industrial production, consumer prices, and unemployment—with credible intervals making the uncertainty part of the result.</span></p>
+</div>
+<div class="blog-start" style="margin-top: 0.8rem">
+<p><span class="blog-start-label">BLOG 10</span> <a href="posts/post10/index.html">Can Socioeconomic Conditions Predict Community Crime Rates?</a> <span class="blog-start-note">Random forests and gradient boosting predict historical violent-crime rates across 1,994 US communities. The comparison uses an untouched test set, excludes direct racial-composition measures, and treats prediction errors and proxy discrimination as central results rather than afterthoughts.</span></p>
 </div>
 <div class="blog-start" style="margin-top: 0.8rem">
 <p><span class="blog-start-label">BLOG 9</span> <a href="posts/post9/index.html">How Boosting Learns to Predict Stock Returns</a> <span class="blog-start-note">Build a forecast one tree at a time, see when learning becomes overfitting, and compare revised stock predictions with simple benchmarks.</span></p>
@@ -265,25 +263,57 @@ A growing collection of clear, curious essays about statistics, economics, and t
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="bWFjaGluZSUyMGxlYXJuaW5nJTJDY3JpbWUlMkN1cmJhbiUyMGVjb25vbWljcw==" data-listing-date-sort="1796533200000" data-listing-file-modified-sort="1796533200000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1900">
-<div class="thumbnail"><a href="../blog/posts/post10/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="0" data-categories="QmF5ZXNpYW4lMjBtZXRob2RzJTJDbWFjcm9lY29ub21pY3MlMkNtb25ldGFyeSUyMHBvbGljeQ==" data-listing-date-sort="1797051600000" data-listing-file-modified-sort="1797125781946" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="743">
+<div class="thumbnail"><a href="../blog/posts/post11/index.html" class="no-external-icon">
 
-<p class="card-img-top"><img loading='lazy' src="posts/post10/figures/model_comparison.png" class="thumbnail-image card-img"/></p>
+<img loading="lazy" src="../blog/posts/post11/figures/monetary_policy_irfs.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blog/posts/post10/index.html" class="no-external">Can Socioeconomic Conditions Predict Community Crime Rates?</a>
+<a href="../blog/posts/post11/index.html" class="no-external-icon">When the Fed Tightens, What Happens Next?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blog/posts/post10/index.html" class="no-external">Historical US data reveal useful predictive structure—and serious limits</a>
+<a href="../blog/posts/post11/index.html" class="no-external-icon">A Bayesian structural VAR traces an unexpected interest-rate increase through production, prices, and unemployment.</a>
 </div>
-<div class="delink listing-description"><a href="../blog/posts/post10/index.html" class="no-external">
-<p>Random forests and gradient boosting predict violent-crime rates across 1,994 communities while keeping race variables out of the primary models.</p>
-</a></div>
+<div class="listing-description">
+<a href="../blog/posts/post11/index.html" class="no-external-icon">
+<p>Blog 11 · MCMC and a recursively identified Bayesian SVAR estimate the effects of an unexpected 0.25-point federal-funds-rate increase.</p>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blog/posts/post10/index.html" class="no-external">
+<a href="../blog/posts/post11/index.html" class="no-external-icon">
+<div class="listing-date">
+Dec 12, 2026
+</div>
+<div class="listing-author">
+Jiaqi Yuan
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="bWFjaGluZSUyMGxlYXJuaW5nJTJDY3JpbWUlMkN1cmJhbiUyMGVjb25vbWljcw==" data-listing-date-sort="1796533200000" data-listing-file-modified-sort="1796593230508" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1012">
+<div class="thumbnail"><a href="../blog/posts/post10/index.html" class="no-external-icon">
+
+<img loading="lazy" src="../blog/posts/post10/figures/model_comparison.png" class="thumbnail-image">
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="../blog/posts/post10/index.html" class="no-external-icon">Can Socioeconomic Conditions Predict Community Crime Rates?</a>
+</h3>
+<div class="listing-subtitle">
+<a href="../blog/posts/post10/index.html" class="no-external-icon">Two machine-learning models find substantial predictive structure in historical US data—but their biggest errors and ethical limits matter as much as their accuracy.</a>
+</div>
+<div class="listing-description">
+<a href="../blog/posts/post10/index.html" class="no-external-icon">
+<p>Blog 10 · Random forests and gradient boosting predict normalized violent-crime rates across 1,994 US communities, with race variables excluded from the primary models.</p>
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="../blog/posts/post10/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 6, 2026
 </div>
@@ -293,25 +323,27 @@ Jiaqi Yuan
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="0" data-categories="bWFjaGluZSUyMGxlYXJuaW5nJTJDZmluYW5jZSUyQ3ByZWRpY3Rpb24=" data-listing-date-sort="1794286800000" data-listing-file-modified-sort="1794712239107" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="682">
-<div class="thumbnail"><a href="../blog/posts/post9/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="2" data-categories="bWFjaGluZSUyMGxlYXJuaW5nJTJDZmluYW5jZSUyQ3ByZWRpY3Rpb24=" data-listing-date-sort="1794286800000" data-listing-file-modified-sort="1796590839264" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="682">
+<div class="thumbnail"><a href="../blog/posts/post9/index.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/post9/results/boosting-steps.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blog/posts/post9/index.html" class="no-external">How Boosting Learns to Predict Stock Returns</a>
+<a href="../blog/posts/post9/index.html" class="no-external-icon">How Boosting Learns to Predict Stock Returns</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blog/posts/post9/index.html" class="no-external">From correcting errors to checking whether the corrections help on new data</a>
+<a href="../blog/posts/post9/index.html" class="no-external-icon">From correcting errors to checking whether the corrections help on new data</a>
 </div>
-<div class="delink listing-description"><a href="../blog/posts/post9/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blog/posts/post9/index.html" class="no-external-icon">
 <p>A course-based demonstration of sequential trees, learning rates, overfitting, and out-of-sample stock forecasts.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blog/posts/post9/index.html" class="no-external">
+<a href="../blog/posts/post9/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 10, 2026
 </div>
@@ -321,25 +353,27 @@ Jiaqi Yuan
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="c2ltdWxhdGlvbiUyQ3N0YXRpc3RpY3MlMkNwdWJsaWMlMjBwb2xpY3k=" data-listing-date-sort="1793160000000" data-listing-file-modified-sort="1794842613954" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="725">
-<div class="thumbnail"><a href="../blog/posts/post8/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="3" data-categories="c2ltdWxhdGlvbiUyQ3N0YXRpc3RpY3MlMkNwdWJsaWMlMjBwb2xpY3k=" data-listing-date-sort="1793160000000" data-listing-file-modified-sort="1796590839205" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="725">
+<div class="thumbnail"><a href="../blog/posts/post8/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blog/posts/post8/index.html" class="no-external">What Can a Campus Poll Really Tell Us?</a>
+<a href="../blog/posts/post8/index.html" class="no-external-icon">What Can a Campus Poll Really Tell Us?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blog/posts/post8/index.html" class="no-external">Learn statistical inference by drawing, resampling, and testing fictional Penn polls</a>
+<a href="../blog/posts/post8/index.html" class="no-external-icon">Learn statistical inference by drawing, resampling, and testing fictional Penn polls</a>
 </div>
-<div class="delink listing-description"><a href="../blog/posts/post8/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blog/posts/post8/index.html" class="no-external-icon">
 <p>Four hands-on simulations use a fictional Penn funding poll to explain sampling uncertainty, bootstrap intervals, coverage, and hypothesis testing.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blog/posts/post8/index.html" class="no-external">
+<a href="../blog/posts/post8/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 28, 2026
 </div>
@@ -349,25 +383,27 @@ Jiaqi Yuan
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="Z2VuZGVyJTIwZWNvbm9taWNzJTJDZWR1Y2F0aW9uJTJDUGxvdGx5" data-listing-date-sort="1792900800000" data-listing-file-modified-sort="1794842613944" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="728">
-<div class="thumbnail"><a href="../blog/posts/post7/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="4" data-categories="Z2VuZGVyJTIwZWNvbm9taWNzJTJDZWR1Y2F0aW9uJTJDUGxvdGx5" data-listing-date-sort="1792900800000" data-listing-file-modified-sort="1796590839192" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="728">
+<div class="thumbnail"><a href="../blog/posts/post7/index.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blog/posts/post7/index.html" class="no-external">Which College Majors Come Closest to Earnings Parity?</a>
+<a href="../blog/posts/post7/index.html" class="no-external-icon">Which College Majors Come Closest to Earnings Parity?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blog/posts/post7/index.html" class="no-external">A degree is not a job. Explore the career destinations and working hours behind the averages.</a>
+<a href="../blog/posts/post7/index.html" class="no-external-icon">A degree is not a job. Explore the career destinations and working hours behind the averages.</a>
 </div>
-<div class="delink listing-description"><a href="../blog/posts/post7/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blog/posts/post7/index.html" class="no-external-icon">
 <p>Explore earnings, occupations, and hours across 129 majors, with research on occupational sorting and the price of flexibility.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blog/posts/post7/index.html" class="no-external">
+<a href="../blog/posts/post7/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 25, 2026
 </div>
@@ -377,25 +413,27 @@ Jiaqi Yuan
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="aW50ZXJnZW5lcmF0aW9uYWwlMjBtb2JpbGl0eSUyQ1NRTCUyQ1B5dGhvbiUyQ1BTSUQ=" data-listing-date-sort="1792728000000" data-listing-file-modified-sort="1794842613934" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="876">
-<div class="thumbnail"><a href="../blog/posts/post6/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="5" data-categories="aW50ZXJnZW5lcmF0aW9uYWwlMjBtb2JpbGl0eSUyQ1NRTCUyQ1B5dGhvbiUyQ1BTSUQ=" data-listing-date-sort="1792728000000" data-listing-file-modified-sort="1796590839184" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="876">
+<div class="thumbnail"><a href="../blog/posts/post6/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../blog/posts/post6/results/ige-by-age.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blog/posts/post6/index.html" class="no-external">Does One Year of Income Mislead Us About Mobility?</a>
+<a href="../blog/posts/post6/index.html" class="no-external-icon">Does One Year of Income Mislead Us About Mobility?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blog/posts/post6/index.html" class="no-external">A SQL-in-Python tutorial: match parents and children, average their incomes, and compare the estimates.</a>
+<a href="../blog/posts/post6/index.html" class="no-external-icon">A SQL-in-Python tutorial: match parents and children, average their incomes, and compare the estimates.</a>
 </div>
-<div class="delink listing-description"><a href="../blog/posts/post6/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blog/posts/post6/index.html" class="no-external-icon">
 <p>Blog 6 · A Python + SQLite tutorial that matches PSID children to their mothers and estimates single-year and three-year intergenerational elasticities for daughters and sons.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blog/posts/post6/index.html" class="no-external">
+<a href="../blog/posts/post6/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 23, 2026
 </div>
@@ -405,25 +443,27 @@ Jiaqi Yuan
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="Z2VuZGVyJTIwZWNvbm9taWNzJTJDZ2VvZ3JhcGh5JTJDbGFib3IlMjBtYXJrZXRz" data-listing-date-sort="1792382400000" data-listing-file-modified-sort="1794842613901" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2715">
-<div class="thumbnail"><a href="../blog/posts/post5/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="6" data-categories="Z2VuZGVyJTIwZWNvbm9taWNzJTJDZ2VvZ3JhcGh5JTJDbGFib3IlMjBtYXJrZXRz" data-listing-date-sort="1792382400000" data-listing-file-modified-sort="1792437420828" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2715">
+<div class="thumbnail"><a href="../blog/posts/post5/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../blog/posts/post5/results/map-earnings.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blog/posts/post5/index.html" class="no-external">Why a Tech-Rich State Can Still Have a Wide Gender Pay Gap</a>
+<a href="../blog/posts/post5/index.html" class="no-external-icon">Why a Tech-Rich State Can Still Have a Wide Gender Pay Gap</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blog/posts/post5/index.html" class="no-external">Five years of Census estimates show why a bigger technology economy does not automatically mean a more equal one.</a>
+<a href="../blog/posts/post5/index.html" class="no-external-icon">Five years of Census estimates show why a bigger technology economy does not automatically mean a more equal one.</a>
 </div>
-<div class="delink listing-description"><a href="../blog/posts/post5/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blog/posts/post5/index.html" class="no-external-icon">
 <p>Blog 5 · Census maps and 2019–2024 trends examine gender earnings, women’s representation in technology, and Claudia Goldin’s research on flexibility.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blog/posts/post5/index.html" class="no-external">
+<a href="../blog/posts/post5/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 19, 2026
 </div>
@@ -433,25 +473,27 @@ Jiaqi Yuan
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="ZWNvbm9taWNzJTJDdGVjaG5vbG9neSUyQ2RhdGElMjBhbmFseXNpcw==" data-listing-date-sort="1791086400000" data-listing-file-modified-sort="1794842613874" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1158">
-<div class="thumbnail"><a href="../blog/posts/post4/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="7" data-categories="ZWNvbm9taWNzJTJDdGVjaG5vbG9neSUyQ2RhdGElMjBhbmFseXNpcw==" data-listing-date-sort="1791086400000" data-listing-file-modified-sort="1792432841880" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1158">
+<div class="thumbnail"><a href="../blog/posts/post4/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../blog/posts/post4/results/figure1.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blog/posts/post4/index.html" class="no-external">More Tech, Better Jobs?</a>
+<a href="../blog/posts/post4/index.html" class="no-external-icon">More Tech, Better Jobs?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blog/posts/post4/index.html" class="no-external">What changes across U.S. states reveal—and what two Bay Area counties add</a>
+<a href="../blog/posts/post4/index.html" class="no-external-icon">What changes across U.S. states reveal—and what two Bay Area counties add</a>
 </div>
-<div class="delink listing-description"><a href="../blog/posts/post4/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blog/posts/post4/index.html" class="no-external-icon">
 <p>Blog 4 · Technology-related employment expanded in most states, but broader employment outcomes did not improve in lockstep.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blog/posts/post4/index.html" class="no-external">
+<a href="../blog/posts/post4/index.html" class="no-external-icon">
 <div class="listing-date">
 Oct 4, 2026
 </div>
@@ -461,25 +503,27 @@ Jiaqi Yuan
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="ZWNvbm9taWNzJTJDSVBVTVMlMjBDUFMlMkNkYXRhJTIwYW5hbHlzaXM=" data-listing-date-sort="1790568000000" data-listing-file-modified-sort="1794842613862" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="860">
-<div class="thumbnail"><a href="../blog/posts/post3/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="8" data-categories="ZWNvbm9taWNzJTJDSVBVTVMlMjBDUFMlMkNkYXRhJTIwYW5hbHlzaXM=" data-listing-date-sort="1790568000000" data-listing-file-modified-sort="1796590839181" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="860">
+<div class="thumbnail"><a href="../blog/posts/post3/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../blog/posts/post3/results/figure3.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blog/posts/post3/index.html" class="no-external">How Much of the Participation Decline Reflects an Aging Population?</a>
+<a href="../blog/posts/post3/index.html" class="no-external-icon">How Much of the Participation Decline Reflects an Aging Population?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blog/posts/post3/index.html" class="no-external">Separating age composition from labor-force participation, 2019–2024</a>
+<a href="../blog/posts/post3/index.html" class="no-external-icon">Separating age composition from labor-force participation, 2019–2024</a>
 </div>
-<div class="delink listing-description"><a href="../blog/posts/post3/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blog/posts/post3/index.html" class="no-external-icon">
 <p>Blog 3 · More than two million CPS person-month observations reveal why a falling national participation rate can hide gains within age groups.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blog/posts/post3/index.html" class="no-external">
+<a href="../blog/posts/post3/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 28, 2026
 </div>
@@ -489,25 +533,27 @@ Jiaqi Yuan
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="d2ViJTIwc2NyYXBpbmclMkNzdHVkZW50JTIwbGlmZSUyQ2RhdGElMjBhbmFseXNpcw==" data-listing-date-sort="1789963200000" data-listing-file-modified-sort="1794842613855" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="739">
-<div class="thumbnail"><a href="../blog/posts/post2/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="9" data-categories="d2ViJTIwc2NyYXBpbmclMkNzdHVkZW50JTIwbGlmZSUyQ2RhdGElMjBhbmFseXNpcw==" data-listing-date-sort="1789963200000" data-listing-file-modified-sort="1796590839176" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="739">
+<div class="thumbnail"><a href="../blog/posts/post2/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../blog/posts/post2/results/city-savings.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blog/posts/post2/index.html" class="no-external">What Is Your Student ID Worth?</a>
+<a href="../blog/posts/post2/index.html" class="no-external-icon">What Is Your Student ID Worth?</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blog/posts/post2/index.html" class="no-external">When does carrying your card actually save money?</a>
+<a href="../blog/posts/post2/index.html" class="no-external-icon">When does carrying your card actually save money?</a>
 </div>
-<div class="delink listing-description"><a href="../blog/posts/post2/index.html" class="no-external">
+<div class="listing-description">
+<a href="../blog/posts/post2/index.html" class="no-external-icon">
 <p>Student-ID savings at 18 museums: where the card matters, how much it saves, and when age eligibility changes the answer.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blog/posts/post2/index.html" class="no-external">
+<a href="../blog/posts/post2/index.html" class="no-external-icon">
 <div class="listing-date">
 Sep 21, 2026
 </div>
@@ -517,25 +563,27 @@ Jiaqi Yuan
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="c3RhdGlzdGljcyUyQ2ludHVpdGlvbiUyQ2RhdGEtc2NpZW5jZQ==" data-listing-date-sort="1789358400000" data-listing-file-modified-sort="1794842613815" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1092">
-<div class="thumbnail"><a href="../blog/posts/post1/Untitled.html" class="no-external">
+<div class="quarto-post image-right" data-index="10" data-categories="c3RhdGlzdGljcyUyQ2ludHVpdGlvbiUyQ2RhdGEtc2NpZW5jZQ==" data-listing-date-sort="1789358400000" data-listing-file-modified-sort="1792432841850" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1092">
+<div class="thumbnail"><a href="../blog/posts/post1/Untitled.html" class="no-external-icon">
 
 <img loading="lazy" src="../blog/posts/post1/assets/simpsons-paradox-comic-v2.png" class="thumbnail-image" alt="Lisa, Bart, and Homer Simpson explain how different mixes of easy and hard shots reverse an overall ranking.">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="../blog/posts/post1/Untitled.html" class="no-external">How Lisa Wins at Every Distance and Still Loses</a>
+<a href="../blog/posts/post1/Untitled.html" class="no-external-icon">How Lisa Wins at Every Distance and Still Loses</a>
 </h3>
 <div class="listing-subtitle">
-<a href="../blog/posts/post1/Untitled.html" class="no-external">Simpson’s paradox, explained at the Springfield carnival</a>
+<a href="../blog/posts/post1/Untitled.html" class="no-external-icon">Simpson’s paradox, explained at the Springfield carnival</a>
 </div>
-<div class="delink listing-description"><a href="../blog/posts/post1/Untitled.html" class="no-external">
+<div class="listing-description">
+<a href="../blog/posts/post1/Untitled.html" class="no-external-icon">
 <p>Lisa beats Bart at both distances. Bart wins overall. A carnival game reveals what averages hide.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="../blog/posts/post1/Untitled.html" class="no-external">
+<a href="../blog/posts/post1/Untitled.html" class="no-external-icon">
 <div class="listing-date">
 Sep 14, 2026
 </div>
@@ -626,7 +674,8 @@ Jiaqi Yuan
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -635,8 +684,69 @@ Jiaqi Yuan
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -650,6 +760,7 @@ Jiaqi Yuan
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -812,44 +923,54 @@ Jiaqi Yuan
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -947,6 +1068,9 @@ Jiaqi Yuan
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

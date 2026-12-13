@@ -1,0 +1,77 @@
+---
+title: "When the Fed Tightens, What Happens Next?"
+subtitle: "A Bayesian structural VAR traces an unexpected interest-rate increase through production, prices, and unemployment."
+author: "Jiaqi Yuan"
+date: 2026-12-12
+description: "Blog 11 · MCMC and a recursively identified Bayesian SVAR estimate the effects of an unexpected 0.25-point federal-funds-rate increase."
+categories: [Bayesian methods, macroeconomics, monetary policy]
+image: figures/monetary_policy_irfs.png
+resources:
+  - data/processed/fred_monthly_1986_2007.csv
+  - data/processed/model_data.csv
+  - results/convergence_diagnostics.csv
+  - results/impulse_responses.csv
+  - results/model_settings.csv
+format:
+  html:
+    css: post.css
+    toc: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+[← All blog posts](../../index.html)
+
+```{r}
+diagnostics <- read.csv("results/convergence_diagnostics.csv")
+irf <- read.csv("results/impulse_responses.csv")
+at_horizon <- function(variable_name, month, column = "median") {
+  irf[irf$variable == variable_name & irf$horizon == month, column]
+}
+two <- function(x) sprintf("%.2f", x)
+three <- function(x) sprintf("%.3f", x)
+max_rhat <- max(diagnostics$r_hat)
+min_ess <- min(diagnostics$effective_sample_size)
+```
+
+The Federal Reserve has five broad functions, but monetary policy is the one most visibly tied to employment and price stability. When the Fed unexpectedly raises interest rates, how do production, prices, and unemployment respond—and how certain can we be?
+
+I study that question with a **Bayesian structural vector autoregression**, or Bayesian SVAR. The model uses 264 monthly observations from January 1986 through December 2007: the [Industrial Production Index](https://fred.stlouisfed.org/series/INDPRO), [Consumer Price Index](https://fred.stlouisfed.org/series/CPIAUCSL), [unemployment rate](https://fred.stlouisfed.org/series/UNRATE), and [effective federal funds rate](https://fred.stlouisfed.org/series/FEDFUNDS). This pre-2008 sample avoids mixing the conventional interest-rate regime with the zero lower bound and pandemic.
+
+![The four series jointly describe economic activity, prices, the labor market, and the Federal Reserve's policy instrument.](figures/macro_series.png){fig-alt="Four small-multiple time-series charts show US consumer prices, industrial production, unemployment, and the federal funds rate from January 1986 through December 2007."}
+
+## From correlations to a policy shock
+
+A reduced-form VAR predicts every variable using six months of lags of all four variables. Its residuals are forecast errors, but they are not automatically economic shocks. A surprise increase in rates could reflect a deliberate policy action, new inflation information, or another event affecting several variables simultaneously. Correlated residuals therefore have no unique structural interpretation.
+
+I use a recursive identification similar in spirit to classic monetary-policy VARs. Production, prices, and unemployment are ordered before the policy rate. The identifying assumption is that the Fed can respond within the month to current macroeconomic conditions, while those slower variables respond to a policy surprise only with a delay. This assumption is convenient and contestable—not a fact discovered by the model.
+
+## Where Bayes and MCMC enter
+
+The **likelihood** says the VAR errors are jointly normal. The **prior** centers each variable's first own lag near persistent behavior and increasingly shrinks longer-lag coefficients toward zero. Combining them produces the **posterior**, which describes plausible coefficients and covariance matrices after seeing the data.
+
+I use a Gibbs sampler—one form of Markov Chain Monte Carlo—to alternate between draws of the coefficient matrix and error covariance matrix. Four chains produce 5,000 retained draws after burn-in and thinning. Their traces overlap without persistent drift; the monitored parameters have a largest R-hat of **`r three(max_rhat)`** and a smallest effective sample size of **`r sprintf("%.0f", min_ess)`**. These checks do not prove the model is correct, but they indicate the sampler is exploring the same posterior region consistently.
+
+![The four chains overlap closely for a policy-rate coefficient and the policy-equation residual variance.](figures/mcmc_diagnostics.png){fig-alt="Two trace plots show four overlapping MCMC chains across 1,250 retained draws for the policy-rate own first-lag coefficient and the policy-equation residual variance."}
+
+## A tightening lowers production; other responses are less certain
+
+For every stable posterior draw, I apply a positive policy shock normalized to raise the federal funds rate by 0.25 percentage points on impact. The impulse responses summarize the following 36 months.
+
+![Industrial production falls clearly after the policy shock. Consumer prices decline more gradually, while the unemployment response remains uncertain.](figures/monetary_policy_irfs.png){fig-alt="Four posterior impulse-response panels show consumer prices, industrial production, unemployment, and the federal funds rate after an unexpected 0.25-point rate increase. Median responses are red with 68 and 95 percent credible bands."}
+
+After 24 months, median industrial production is **`r two(abs(at_horizon("Industrial production", 24)))`% lower**; its 95% credible interval remains below zero. The median price level is **`r two(abs(at_horizon("Consumer prices", 24)))`% lower**, but its 95% interval still includes zero. Unemployment eventually edges upward, yet its interval is wide enough to include small declines. The data therefore support a contraction in production more clearly than a precisely measured labor-market or price response.
+
+## Takeaway
+
+A Bayesian SVAR turns assumptions, historical dynamics, and posterior uncertainty into an interpretable experiment: an unexpected rate increase is followed by persistently lower production and probably lower prices, while the unemployment effect is imprecise. The result should not be read as a timeless causal law. Recursive ordering, the chosen sample, six lags, and a simplified four-variable system all matter. The useful lesson is not merely that tightening can slow activity, but that structural conclusions require explicit identification assumptions and uncertainty bands—not just correlations labeled as shocks.
+
+## Data, code and replication
+
+Run `Rscript analysis.R` from this folder to download the FRED series, estimate all four chains, recreate the diagnostics, and rebuild the posterior impulse responses.
+
+[Code and replication instructions](https://github.com/lizzyuan77/lizzyuan-s-website/tree/main/blog/posts/post11) · [Processed monthly data](data/processed/fred_monthly_1986_2007.csv) · [Impulse-response estimates](results/impulse_responses.csv)
+
+Background: Federal Reserve Board, [Purposes & Functions](https://www.federalreserve.gov/monetarypolicy/pf.htm); Christiano, Eichenbaum, and Evans, [“Monetary Policy Shocks: What Have We Learned and to What End?”](https://www.nber.org/papers/w6400).

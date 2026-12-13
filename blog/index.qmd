@@ -30,12 +30,18 @@ listing:
   <span>BLOG 8</span>
   <span>BLOG 9</span>
   <span>BLOG 10</span>
+  <span>BLOG 11</span>
   <span>STATISTICS</span>
   <span>ECONOMICS</span>
   <span>DATA STORIES</span>
 </div>
 <div class="blog-start blog-featured">
-  <span class="blog-start-label">BLOG 10 · LATEST</span>
+  <span class="blog-start-label">BLOG 11 · LATEST</span>
+  <a href="posts/post11/index.html">When the Fed Tightens, What Happens Next?</a>
+  <span class="blog-start-note">A Bayesian structural VAR uses four MCMC chains to trace an unexpected interest-rate increase through industrial production, consumer prices, and unemployment—with credible intervals making the uncertainty part of the result.</span>
+</div>
+<div class="blog-start" style="margin-top: 0.8rem">
+  <span class="blog-start-label">BLOG 10</span>
   <a href="posts/post10/index.html">Can Socioeconomic Conditions Predict Community Crime Rates?</a>
   <span class="blog-start-note">Random forests and gradient boosting predict historical violent-crime rates across 1,994 US communities. The comparison uses an untouched test set, excludes direct racial-composition measures, and treats prediction errors and proxy discrimination as central results rather than afterthoughts.</span>
 </div>
