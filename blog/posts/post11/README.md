@@ -62,6 +62,28 @@ Small numerical differences can occur across R and operating-system versions.
 The random seeds are fixed, so the checked software environment reproduces the
 saved results.
 
+## What I did, step by step
+
+1. **Collected the data.** I downloaded monthly industrial production, consumer
+   prices, unemployment, and federal funds rate series from FRED.
+2. **Prepared the sample.** I merged the series, kept January 1986–December
+   2007, removed incomplete rows, and log-transformed the two index variables.
+3. **Built the VAR.** I standardized the four variables and created a
+   six-month-lag system in which each variable depends on its own history and
+   the histories of the other variables.
+4. **Specified the Bayesian model.** I used a prior that favors persistence in
+   each variable's first lag while shrinking other and longer-lag effects
+   toward zero.
+5. **Estimated the posterior.** I ran four Gibbs-sampling chains, discarded
+   burn-in draws, thinned the chains, and retained 5,000 posterior draws.
+6. **Checked the computation.** I compared trace plots, R-hat, and effective
+   sample size across chains and removed dynamically unstable VAR draws.
+7. **Identified the policy shock.** Using a recursive ordering, I defined a
+   monetary-policy surprise as an unexpected 0.25-point increase in the federal
+   funds rate.
+8. **Summarized the response.** I calculated 36-month impulse responses and
+   plotted posterior medians with 68% and 95% credible intervals.
+
 ## Economic question and identification
 
 The model asks what happens after an unexpected 0.25-percentage-point increase
